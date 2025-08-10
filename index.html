@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataCents: Decoding Financial Patterns in P2P Lending</title>
+  <link rel="stylesheet" href="styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="brand-icon">💰</span>
+        <span class="brand-text">DataCents</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#abstract">Abstract</a></li>
+        <li><a href="#methodology">Methodology</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#code">Code</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="https://github.com/MIT-Emerging-Talent/ET6-CDSP-group-15-repo" target="_blank" class="github-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+            GitHub
+          </a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">Research Project</div>
+        <h1 class="hero-title">Decoding Financial Patterns</h1>
+        <p class="hero-description">
+          A comprehensive machine learning analysis of over 2 million loan records from Lending Club,
+          revealing the key predictors of loan default and building interpretable risk assessment models.
+        </p>
+        <div class="hero-cta">
+          <a href="#results" class="cta-primary">View Results</a>
+          <a href="#code" class="cta-secondary">Explore Code</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">2.2M+</span>
+            <span class="stat-label">Loan Records</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">0.72</span>
+            <span class="stat-label">ROC AUC</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">47</span>
+            <span class="stat-label">Features</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="code-window">
+          <div class="code-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-title">model_training.py</span>
+          </div>
+          <pre><code class="language-python">
+# XGBoost Model Training
+import xgboost as xgb
+from sklearn.metrics import roc_auc_score
+
+# Train final model
+final_model = XGBClassifier(
+    n_estimators=246,
+    max_depth=4,
+    learning_rate=0.168,
+    scale_pos_weight=4.01,
+    random_state=42
+)
+
+# Evaluate performance
+y_pred = final_model.predict(X_test)
+roc_auc = roc_auc_score(y_test, y_prob)
+print(f"ROC-AUC: {roc_auc:.4f}")
+                    </code></pre>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Abstract Section -->
+  <section id="abstract" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Abstract</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="abstract-content">
+        <p class="lead-text">
+          Peer-to-peer (P2P) lending platforms have democratized access to credit, but face the persistent challenge of
+          managing borrower default risk. This paper presents the DataCents project, a data-driven initiative to
+          identify the key predictors of loan default using a large-scale dataset from Lending Club.
+        </p>
+        <p>
+          We employ a comparative approach, evaluating Logistic Regression, Random Forest, and XGBoost models to predict
+          loan outcomes. Our analysis of over two million loan records reveals that the XGBoost model provides the most
+          robust performance, achieving a ROC AUC of 0.72. Feature importance analysis, supported by SHAP values,
+          identifies interest rate, loan grade, and FICO score as primary predictors.
+        </p>
+        <p>
+          <strong>Dataset:</strong> Our analysis is based on the
+          <a href="https://www.kaggle.com/datasets/wordsforthewise/lending-club" target="_blank" class="dataset-link">
+            Lending Club Loan Data (2007-2018)
+          </a>
+          from Kaggle, containing comprehensive borrower and loan information.
+        </p>
+        <div class="research-question">
+          <h3>Research Question</h3>
+          <blockquote>
+            What are the key borrower and loan characteristics that best predict default risk in peer-to-peer (P2P)
+            lending platforms in the United States?
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Methodology Section -->
+  <section id="methodology" class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Methodology</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="methodology-grid">
+        <div class="methodology-card">
+          <div class="card-header">
+            <div class="card-icon">📊</div>
+            <div class="card-number">01</div>
+          </div>
+          <h3>Dataset Collection</h3>
+          <p>Lending Club loan dataset (2007-2018) with over 2.2 million records and 150+ features per loan.</p>
+          <div class="card-features">
+            <span class="feature-tag">Borrower Info</span>
+            <span class="feature-tag">Loan Details</span>
+            <span class="feature-tag">Credit History</span>
+            <span class="feature-tag">Outcomes</span>
+          </div>
+        </div>
+
+        <div class="methodology-card">
+          <div class="card-header">
+            <div class="card-icon">🔧</div>
+            <div class="card-number">02</div>
+          </div>
+          <h3>Data Preprocessing</h3>
+          <p>Comprehensive cleaning pipeline including filtering, missing value handling, and feature engineering.</p>
+          <div class="card-features">
+            <span class="feature-tag">Filtering</span>
+            <span class="feature-tag">Missing Values</span>
+            <span class="feature-tag">Encoding</span>
+            <span class="feature-tag">Engineering</span>
+          </div>
+        </div>
+
+        <div class="methodology-card">
+          <div class="card-header">
+            <div class="card-icon">🤖</div>
+            <div class="card-number">03</div>
+          </div>
+          <h3>Modeling Approach</h3>
+          <p>Three distinct machine learning models evaluated with class imbalance handling and interpretability.</p>
+          <div class="card-features">
+            <span class="feature-tag">Logistic Regression</span>
+            <span class="feature-tag">Random Forest</span>
+            <span class="feature-tag">XGBoost</span>
+            <span class="feature-tag">SHAP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-showcase">
+        <h3>Data Processing Pipeline</h3>
+        <div class="code-window">
+          <div class="code-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-title">data_preprocessing.py</span>
+          </div>
+          <pre><code class="language-python">
+# Data Preprocessing Pipeline
+def preprocess_data(df):
+    # Filter for resolved loans
+    resolved_statuses = ["Fully Paid", "Charged Off"]
+    df_cleaned = df[df["loan_status"].isin(resolved_statuses)]
+    
+    # Create binary target
+    df_cleaned["is_default"] = df_cleaned["loan_status"].apply(
+        lambda x: 1 if x == "Charged Off" else 0
+    )
+    
+    # Handle missing values
+    for col in df_cleaned.columns:
+        if df_cleaned[col].isnull().any():
+            if df_cleaned[col].dtype in ["int64", "float64"]:
+                df_cleaned[col].fillna(df_cleaned[col].median(), inplace=True)
+            else:
+                df_cleaned[col].fillna(df_cleaned[col].mode()[0], inplace=True)
+    
+    return df_cleaned
+
+# Feature Engineering
+def engineer_features(df):
+    # Create FICO score average
+    df["fico_score"] = (df["fico_range_low"] + df["fico_range_high"]) / 2
+    
+    # Credit history length
+    df["credit_history_length"] = (
+        pd.to_datetime(df["issue_d"]) - 
+        pd.to_datetime(df["earliest_cr_line"])
+    ).dt.days / 365.25
+    
+    return df
+                    </code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Section -->
+  <section id="results" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Results & Analysis</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="results-grid">
+        <div class="model-performance">
+          <h3>Model Performance Comparison</h3>
+          <div class="performance-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>ROC AUC</th>
+                  <th>Precision (Default)</th>
+                  <th>Recall (Default)</th>
+                  <th>F1-Score (Default)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="best-model">
+                  <td><strong>XGBoost</strong></td>
+                  <td><strong>0.72</strong></td>
+                  <td><strong>0.32</strong></td>
+                  <td><strong>0.67</strong></td>
+                  <td><strong>0.44</strong></td>
+                </tr>
+                <tr>
+                  <td>Logistic Regression</td>
+                  <td>0.71</td>
+                  <td>0.31</td>
+                  <td>0.67</td>
+                  <td>0.43</td>
+                </tr>
+                <tr>
+                  <td>Random Forest</td>
+                  <td>0.71</td>
+                  <td>0.55</td>
+                  <td>0.06</td>
+                  <td>0.10</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="feature-importance">
+          <h3>Key Predictors of Default</h3>
+          <div class="importance-chart">
+            <canvas id="importanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="shap-analysis">
+        <h3>Model Interpretability with SHAP</h3>
+        <div class="shap-content">
+          <div class="shap-text">
+            <p>
+              SHAP (SHapley Additive exPlanations) provides transparent insights into our model's decision-making
+              process. The analysis reveals how each feature contributes to individual loan predictions.
+            </p>
+            <div class="key-insights">
+              <h4>Key Insights:</h4>
+              <ul>
+                <li><strong>Interest Rate:</strong> Most significant predictor - higher rates correlate with default
+                </li>
+                <li><strong>Loan Grade:</strong> Platform's internal risk assessment is highly predictive</li>
+                <li><strong>FICO Score:</strong> Lower scores indicate higher credit risk</li>
+                <li><strong>Debt-to-Income Ratio:</strong> Higher DTI increases default probability</li>
+              </ul>
+            </div>
+          </div>
+          <div class="shap-visual">
+            <img src="shap_summary_plot.png" alt="SHAP Summary Plot - Feature Impact on Default Prediction"
+              class="shap-image">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Section -->
+  <section id="code" class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Technical Implementation</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="code-tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="model-training">Model Training</button>
+          <button class="tab-btn" data-tab="feature-importance">Feature Importance</button>
+          <button class="tab-btn" data-tab="shap-analysis">SHAP Analysis</button>
+          <button class="tab-btn" data-tab="evaluation">Model Evaluation</button>
+        </div>
+
+        <div class="tab-content">
+          <div id="model-training" class="tab-pane active">
+            <div class="code-window">
+              <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">model_training.py</span>
+              </div>
+              <pre><code class="language-python">
+import xgboost as xgb
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import roc_auc_score, classification_report
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# Calculate class weights for imbalance
+scale_pos_weight = len(y_train[y_train == 0]) / len(y_train[y_train == 1])
+
+# XGBoost with hyperparameter tuning
+best_params = {
+    "n_estimators": 246,
+    "max_depth": 4,
+    "learning_rate": 0.168,
+    "subsample": 0.635,
+    "colsample_bytree": 0.963,
+    "scale_pos_weight": scale_pos_weight,
+    "random_state": 42
+}
+
+# Train model
+final_model = XGBClassifier(**best_params)
+final_model.fit(X_train, y_train)
+
+# Predictions
+y_pred = final_model.predict(X_test)
+y_prob = final_model.predict_proba(X_test)[:, 1]
+
+# Evaluation
+roc_auc = roc_auc_score(y_test, y_prob)
+print(f"ROC-AUC: {roc_auc:.4f}")
+print(classification_report(y_test, y_pred))
+                            </code></pre>
+            </div>
+          </div>
+
+          <div id="feature-importance" class="tab-pane">
+            <div class="code-window">
+              <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">feature_importance.py</span>
+              </div>
+              <pre><code class="language-python">
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Get feature importance
+feature_importance = pd.DataFrame({
+    'feature': X.columns,
+    'importance': final_model.feature_importances_
+}).sort_values('importance', ascending=False)
+
+# Plot top features
+plt.figure(figsize=(10, 8))
+sns.barplot(data=feature_importance.head(15), 
+            x='importance', y='feature')
+plt.title('Top 15 Feature Importance (XGBoost)')
+plt.xlabel('Importance Score')
+plt.tight_layout()
+plt.show()
+
+# Print top predictors
+print("Top 10 Predictors of Default:")
+for i, row in feature_importance.head(10).iterrows():
+    print(f"{row['feature']}: {row['importance']:.4f}")
+                            </code></pre>
+            </div>
+          </div>
+
+          <div id="shap-analysis" class="tab-pane">
+            <div class="code-window">
+              <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">shap_analysis.py</span>
+              </div>
+              <pre><code class="language-python">
+import shap
+
+# Create SHAP explainer
+explainer = shap.Explainer(final_model)
+shap_values = explainer(X_test)
+
+# Summary plot
+shap.plots.bar(shap_values)
+
+# Individual prediction explanation
+sample_idx = 0
+shap.plots.waterfall(shap_values[sample_idx])
+
+# Feature interaction analysis
+shap.plots.scatter(shap_values[:, "int_rate"])
+
+# Save SHAP summary plot
+plt.figure(figsize=(12, 8))
+shap.plots.beeswarm(shap_values, max_display=20)
+plt.title("SHAP Summary Plot - Feature Impact on Default Prediction")
+plt.tight_layout()
+plt.savefig("shap_summary_plot.png", dpi=300, bbox_inches='tight')
+plt.close()
+                            </code></pre>
+            </div>
+          </div>
+
+          <div id="evaluation" class="tab-pane">
+            <div class="code-window">
+              <div class="code-header">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+                <span class="code-title">model_evaluation.py</span>
+              </div>
+              <pre><code class="language-python">
+from sklearn.metrics import confusion_matrix, precision_recall_curve
+import numpy as np
+
+# Confusion Matrix
+cm = confusion_matrix(y_test, y_pred)
+print("Confusion Matrix:")
+print(cm)
+
+# Precision-Recall Curve
+precision, recall, _ = precision_recall_curve(y_test, y_prob)
+pr_auc = auc(recall, precision)
+print(f"Precision-Recall AUC: {pr_auc:.4f}")
+
+# Model comparison
+models = {
+    'Logistic Regression': lr_model,
+    'Random Forest': rf_model,
+    'XGBoost': final_model
+}
+
+results = {}
+for name, model in models.items():
+    y_pred_model = model.predict(X_test)
+    y_prob_model = model.predict_proba(X_test)[:, 1]
+    
+    results[name] = {
+        'roc_auc': roc_auc_score(y_test, y_prob_model),
+        'precision': precision_score(y_test, y_pred_model),
+        'recall': recall_score(y_test, y_pred_model),
+        'f1': f1_score(y_test, y_pred_model)
+    }
+
+# Display results
+results_df = pd.DataFrame(results).T
+print(results_df)
+                            </code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Meet the DataCents Team</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="member-avatar">👨‍💻</div>
+          <div class="member-info">
+            <h3>Noorelsalam Almakki</h3>
+            <p class="member-role">Data Scientist & ML Engineer</p>
+            <div class="member-skills">
+              <span class="skill-tag">Machine Learning</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">XGBoost</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">👩‍💻</div>
+          <div class="member-info">
+            <h3>Madiha Maikzada</h3>
+            <p class="member-role">Data Analyst & Researcher</p>
+            <div class="member-skills">
+              <span class="skill-tag">Data Analysis</span>
+              <span class="skill-tag">Statistics</span>
+              <span class="skill-tag">Visualization</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">👨‍💻</div>
+          <div class="member-info">
+            <h3>Myint Myat Zaw</h3>
+            <p class="member-role">Machine Learning Specialist</p>
+            <div class="member-skills">
+              <span class="skill-tag">Deep Learning</span>
+              <span class="skill-tag">NLP</span>
+              <span class="skill-tag">TensorFlow</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">👨‍💻</div>
+          <div class="member-info">
+            <h3>Ahmed Hussein</h3>
+            <p class="member-role">Data Engineer & Analyst</p>
+            <div class="member-skills">
+              <span class="skill-tag">Data Engineering</span>
+              <span class="skill-tag">ETL</span>
+              <span class="skill-tag">SQL</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">👨‍💻</div>
+          <div class="member-info">
+            <h3>Al-Hassan Sabeeh</h3>
+            <p class="member-role">Financial Analyst & Researcher</p>
+            <div class="member-skills">
+              <span class="skill-tag">Financial Modeling</span>
+              <span class="skill-tag">Risk Assessment</span>
+              <span class="skill-tag">Economics</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">👨‍💻</div>
+          <div class="member-info">
+            <h3>Dadi Ishimwe</h3>
+            <p class="member-role">Data Scientist & Modeler</p>
+            <div class="member-skills">
+              <span class="skill-tag">Predictive Modeling</span>
+              <span class="skill-tag">Scikit-learn</span>
+              <span class="skill-tag">SHAP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <span class="brand-icon">💰</span>
+            <span class="brand-text">DataCents</span>
+          </div>
+          <p class="footer-description">
+            Decoding financial patterns through data science and machine learning.
+            Building interpretable models for better credit risk assessment.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/MIT-Emerging-Talent/ET6-CDSP-group-15-repo" target="_blank" class="social-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-section">
+            <h4>Research</h4>
+            <a href="#abstract">Abstract</a>
+            <a href="#methodology">Methodology</a>
+            <a href="#results">Results</a>
+          </div>
+          <div class="footer-section">
+            <h4>Resources</h4>
+            <a href="#code">Code</a>
+            <a href="https://www.kaggle.com/datasets/wordsforthewise/lending-club" target="_blank">Dataset</a>
+            <a href="#team">Team</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 DataCents Team. MIT License.</p>
+        <p>Built with ❤️ for the data science community</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
